@@ -273,7 +273,7 @@ function fecharRateio({ dono, honorarioTotal, baseDivisivel, excedente, honorari
 
   // Comissão de parceiro(a): sai SEMPRE da parte do escritório, nunca do cliente.
   // Base do % = honorários do escritório + administrativo (se cliente do Bruno), sem os gastos reembolsáveis.
-  const baseComissao = Math.max(0, escritorio - gastosAplicado);
+  const baseComissao = Math.max(0, honorarioTotal + administrativoAplicado);
   let pv = Math.max(0, Number(parceiroValor) || 0);
   if (parceiroTipo === "fixo") pv = Math.max(0, pv - Math.max(0, Number(parceiroJaPago) || 0));
   let comissaoParceiro = 0;
